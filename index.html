@@ -1,0 +1,1293 @@
+﻿
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>病弱人偶系统</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Ma Shan Zheng', cursive;
+            background: #f8f9fa;
+            min-height: 100vh;
+            font-size: 13px;
+            transition: background 0.5s ease;
+            color: #2c3e50;
+        }
+
+        body.custom-bg {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #a8d5e2;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            color: #95a5a6;
+            font-size: 12px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .panel-title {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e8ecf1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-area {
+            height: 400px;
+            overflow-y: auto;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #e8ecf1;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            max-width: 85%;
+            animation: fadeIn 0.3s;
+            font-size: 12px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            background: #e8f4f8;
+            margin-left: auto;
+            border: 1px solid #a8d5e2;
+            color: #2c3e50;
+        }
+
+        .message.ai {
+            background: white;
+            border: 1px solid #e8ecf1;
+            color: #2c3e50;
+        }
+
+        .message.system {
+            background: #f8f9fa;
+            border: 1px solid #e8ecf1;
+            color: #7f8c8d;
+        }
+
+        .message-label {
+            font-size: 10px;
+            color: #95a5a6;
+            margin-bottom: 4px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="text"], input[type="password"], textarea, select {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #e8ecf1;
+            border-radius: 8px;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 12px;
+            background: white;
+            color: #2c3e50;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #a8d5e2;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 12px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background: #34495e;
+            transform: translateY(-1px);
+        }
+
+        button.secondary {
+            background: #95a5a6;
+        }
+
+        button.secondary:hover {
+            background: #7f8c8d;
+        }
+
+        button.danger {
+            background: #e74c3c;
+        }
+
+        button.danger:hover {
+            background: #c0392b;
+        }
+
+        button.primary {
+            background: #a8d5e2;
+            color: #2c3e50;
+        }
+
+        button.primary:hover {
+            background: #8fc5d9;
+        }
+
+        .info-section {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #a8d5e2;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #95a5a6;
+            margin-bottom: 5px;
+        }
+
+        .info-content {
+            font-size: 12px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .disease-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #e8ecf1;
+        }
+
+        .disease-header {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .disease-name-input {
+            flex: 1;
+            font-size: 12px;
+        }
+
+        .slider-container {
+            margin: 8px 0;
+        }
+
+        .slider-label {
+            font-size: 10px;
+            color: #7f8c8d;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e8ecf1;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #a8d5e2;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #a8d5e2;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-group button {
+            flex: 1;
+            min-width: 80px;
+            font-size: 11px;
+            padding: 8px 12px;
+        }
+
+        .settings-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .setting-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .setting-item label {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+
+        .upload-btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .upload-btn input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .quick-actions button {
+            font-size: 10px;
+            padding: 6px 10px;
+            background: #f8f9fa;
+            color: #2c3e50;
+            border: 1px solid #e8ecf1;
+        }
+
+        .quick-actions button:hover {
+            background: #e8ecf1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #a8d5e2;
+        }
+
+        .close {
+            font-size: 28px;
+            font-weight: bold;
+            color: #95a5a6;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #2c3e50;
+        }
+
+        .history-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #a8d5e2;
+            transition: all 0.3s;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            background: #e8f4f8;
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .history-time {
+            font-size: 10px;
+            color: #95a5a6;
+        }
+
+        .keyboard-shortcuts {
+            font-size: 10px;
+            color: #7f8c8d;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e8ecf1;
+        }
+
+        .keyboard-shortcuts div {
+            margin-bottom: 4px;
+        }
+
+        .keyboard-shortcuts kbd {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #e8ecf1;
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            margin-left: 10px;
+            font-weight: normal;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-none {
+            background: #e8ecf1;
+            color: #7f8c8d;
+            border: 1px solid #d1d8dd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>病弱人偶系统</h1>
+            <p>为您定制专属病弱人偶 · 沉浸式体验</p>
+        </div>
+
+        <div class="main-content">
+            <!-- 对话区 -->
+            <div class="panel">
+                <div class="panel-title">
+                    <span>对话区</span>
+                    <div class="btn-group">
+                        <button class="secondary" onclick="undoLastMessage()">撤销</button>
+                        <button class="primary" onclick="saveHistory()">保存记录</button>
+                        <button class="secondary" onclick="openHistoryModal()">加载记录</button>
+                        <button class="danger" onclick="clearChat()">清空</button>
+                    </div>
+                </div>
+                <div class="chat-area" id="chatArea"></div>
+                <div class="input-group">
+                    <textarea id="userInput" placeholder="输入您的指令..." onkeydown="handleKeyPress(event)"></textarea>
+                    <button onclick="sendMessage()">发送</button>
+                </div>
+                <div class="quick-actions">
+                    <button onclick="quickAction('查看面板')">查看面板</button>
+                    <button onclick="quickAction('调整病情')">调整病情</button>
+                    <button onclick="quickAction('前往医院')">前往医院</button>
+                    <button onclick="quickAction('日常互动')">日常互动</button>
+                </div>
+            </div>
+
+            <!-- 人偶面板 -->
+            <div class="panel">
+                <div class="panel-title">
+                    <span>人偶面板 - 徐瑾</span>
+                    <button class="secondary" onclick="openDollEditModal()">编辑</button>
+                </div>
+                
+                <div class="info-section">
+                    <div class="info-label">基础信息</div>
+                    <div class="info-content" id="dollBasicInfo">
+                        <strong>性别：</strong>男<br>
+                        <strong>身高：</strong>184cm<br>
+                        <strong>体重：</strong>110斤以下<br>
+                        <strong>外貌：</strong>冷白皮，浅蓝色眼睛，灰色短发
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-label">性格特征</div>
+                    <div class="info-content" id="dollPersonality">
+                        怯懦温柔，对主人极其爱慕却自卑胆怯，强忍病痛不适处处讨好，不敢讨要名分，每日伺候家务忍气吞声。对主人全身心的爱。
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-label">基础病症 (5个位置)</div>
+                    <div id="baseDiseases"></div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-label">附加病症 (3个位置)</div>
+                    <div id="additionalDiseases"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API设置 -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>AI配置 <span id="apiStatus" class="status-indicator status-none">未配置</span></span>
+                <div class="btn-group">
+                    <button onclick="testAPIConnection()">测试连接</button>
+                    <button class="primary" onclick="saveAPIConfig()">保存配置</button>
+                    <button onclick="saveAllSettings()">保存所有设置</button>
+                    <div class="upload-btn">
+                        <button class="secondary">上传背景图</button>
+                        <input type="file" accept="image/*" onchange="uploadBackground(event)">
+                    </div>
+                </div>
+            </div>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label>API主机地址</label>
+                    <input type="text" id="apiHost" value="https://api.anthropic.com" placeholder="https://api.anthropic.com">
+                </div>
+                <div class="setting-item">
+                    <label>API密钥 (API Key)</label>
+                    <input type="password" id="apiKey" placeholder="输入您的API密钥">
+                </div>
+                <div class="setting-item">
+                    <label>API模型名称</label>
+                    <input type="text" id="apiModel" value="claude-sonnet-4-20250514" placeholder="例如: claude-sonnet-4-20250514">
+                </div>
+            </div>
+            <div class="keyboard-shortcuts">
+                <strong>快捷键：</strong>
+                <div><kbd>Ctrl/Cmd + Enter</kbd> - 发送消息</div>
+                <div><kbd>Ctrl/Cmd + Z</kbd> - 撤销上一条消息</div>
+                <div><kbd>Ctrl/Cmd + S</kbd> - 保存所有设置</div>
+                <div><kbd>Ctrl/Cmd + H</kbd> - 打开历史记录</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 历史记录模态框 -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="font-size: 18px; color: #2c3e50;">对话记录</h2>
+                <span class="close" onclick="closeHistoryModal()">&times;</span>
+            </div>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <!-- 人偶编辑模态框 -->
+    <div id="dollModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="font-size: 18px; color: #2c3e50;">编辑人偶信息</h2>
+                <span class="close" onclick="closeDollPanel()">&times;</span>
+            </div>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label>基础信息</label>
+                    <textarea id="editBasicInfo" rows="4"></textarea>
+                </div>
+                <div class="setting-item">
+                    <label>性格特征</label>
+                    <textarea id="editPersonality" rows="3"></textarea>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <button onclick="saveDollInfo()">保存信息</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 游戏状态
+        let gameState = {
+            messages: [],
+            dollInfo: {
+                basicInfo: "性别：男\n身高：184cm\n体重：110斤以下\n外貌：冷白皮，浅蓝色眼睛，灰色短发",
+                personality: "怯懦温柔，对主人极其爱慕却自卑胆怯，强忍病痛不适处处讨好，不敢讨要名分，每日伺候家务忍气吞声。对主人全身心的爱。"
+            },
+            baseDiseases: [
+                { name: "先天体弱", severity: 7, enabled: true },
+                { name: "低血糖", severity: 6, enabled: true },
+                { name: "心衰", severity: 5, enabled: true },
+                { name: "", severity: 0, enabled: false },
+                { name: "", severity: 0, enabled: false }
+            ],
+            additionalDiseases: [
+                { name: "", severity: 0, duration: 0, enabled: false },
+                { name: "", severity: 0, duration: 0, enabled: false },
+                { name: "", severity: 0, duration: 0, enabled: false }
+            ],
+            apiConfig: {
+                host: "https://api.anthropic.com",
+                key: "",
+                model: "claude-sonnet-4-20250514",
+                configured: false
+            }
+        };
+
+        // 初始化
+        function init() {
+            loadSettings();
+            renderDiseases();
+            addMessage("system", "欢迎来到病弱人偶系统。您的专属人偶徐瑾已准备就绪。\n\n当前位置：人偶工厂\n\n您可以查看人偶面板了解徐瑾的详细信息，或开始与他互动。");
+        }
+
+        // 加载设置
+        function loadSettings() {
+            try {
+                const saved = localStorage.getItem('dollGameSettings');
+                if (saved) {
+                    const loaded = JSON.parse(saved);
+                    Object.assign(gameState, loaded);
+                    document.getElementById('apiHost').value = gameState.apiConfig.host || '';
+                    document.getElementById('apiKey').value = gameState.apiConfig.key || '';
+                    document.getElementById('apiModel').value = gameState.apiConfig.model || '';
+                    updateAPIStatus(gameState.apiConfig.configured);
+                }
+            } catch (e) {
+                console.error('加载设置失败:', e);
+            }
+        }
+
+        // 保存所有设置
+        function saveAllSettings() {
+            try {
+                localStorage.setItem('dollGameSettings', JSON.stringify(gameState));
+                alert('✓ 所有设置已保存！');
+            } catch (e) {
+                console.error('保存设置失败:', e);
+                alert('✗ 保存失败：' + e.message);
+            }
+        }
+
+        // 保存API配置
+        function saveAPIConfig() {
+            const host = document.getElementById('apiHost').value.trim();
+            const key = document.getElementById('apiKey').value.trim();
+            const model = document.getElementById('apiModel').value.trim();
+            
+            if (!host || !key || !model) {
+                alert('✗ 请填写完整的API配置信息（主机、密钥、模型）');
+                updateAPIStatus(false);
+                return;
+            }
+            
+            gameState.apiConfig.host = host;
+            gameState.apiConfig.key = key;
+            gameState.apiConfig.model = model;
+            gameState.apiConfig.configured = true;
+            
+            updateAPIStatus(true);
+            saveAllSettings();
+            addMessage("system", `✓ API配置已保存\n主机：${host}\n模型：${model}`);
+        }
+
+        // 测试API连接
+        async function testAPIConnection() {
+    const host = document.getElementById('apiHost').value.trim();
+    const key = document.getElementById('apiKey').value.trim();
+    const model = document.getElementById('apiModel').value.trim();
+    
+    if (!host || !key || !model) {
+        alert('✗ 请先填写完整的API配置信息');
+        return;
+    }
+    
+    document.getElementById('apiStatus').className = 'status-indicator status-none';
+    document.getElementById('apiStatus').textContent = '测试中...';
+    addMessage("system", "正在测试API连接...");
+    
+    try {
+        const isAnthropic = host.includes('anthropic.com');
+        let requestBody, headers, apiUrl;
+        
+        if (isAnthropic) {
+            apiUrl = `${host}/v1/messages`;
+            headers = {
+                'Content-Type': 'application/json',
+                'x-api-key': key,
+                'anthropic-version': '2023-06-01'
+            };
+            requestBody = {
+                model: gameState.apiConfig.model,
+                max_tokens: 4000, 
+                temperature: 0.6,
+                messages: [{ role: 'user', content: '测试' }]
+            };
+                } else {
+            // OpenAI 兼容 API 格式（如 OpenAI、国内中转、本地模型等）
+            apiUrl = `${gameState.apiConfig.host}/v1/chat/completions`;
+            headers = {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${gameState.apiConfig.key}`
+            };
+            requestBody = {
+                model: gameState.apiConfig.model,
+                max_tokens: 4000,
+                temperature: 0.6,
+                messages: [{ role: 'user', content: '测试' }]
+            };
+        }
+
+        const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify(requestBody)
+        });
+
+        if (response.ok) {
+            updateAPIStatus(true);
+            gameState.apiConfig.configured = true;
+            addMessage("system", "✓ API连接测试成功！配置有效。");
+        } else {
+            const errorText = await response.text();
+            updateAPIStatus(false);
+            addMessage("system", `✗ API连接测试失败\n错误代码：${response.status}\n详情：${errorText.substring(0, 200)}`);
+        }
+    } catch (error) {
+        updateAPIStatus(false);
+        addMessage("system", "✗ API连接测试失败：" + error.message);
+    }
+}
+
+        // 更新API状态显示
+        function updateAPIStatus(success) {
+            const statusEl = document.getElementById('apiStatus');
+            if (success) {
+                statusEl.className = 'status-indicator status-success';
+                statusEl.textContent = '✓ 已配置';
+            } else {
+                statusEl.className = 'status-indicator status-error';
+                statusEl.textContent = '✗ 未配置';
+            }
+        }
+
+        // 渲染病症 - 5个独立基础病症位置
+        function renderDiseases() {
+            const baseContainer = document.getElementById('baseDiseases');
+            const addContainer = document.getElementById('additionalDiseases');
+            
+            // 渲染5个独立的基础病症位置
+            baseContainer.innerHTML = gameState.baseDiseases.map((disease, index) => {
+                return `
+                    <div class="disease-item">
+                        <div class="disease-header">
+                            <input type="text" 
+                                   class="disease-name-input"
+                                   value="${disease.name}" 
+                                   placeholder="位置 ${index + 1}/5 - 输入病症名称" 
+                                   onchange="updateBaseDiseaseName(${index}, this.value)">
+                            ${disease.name ? `<button class="danger" style="padding: 6px 10px; font-size: 10px;" onclick="clearBaseDisease(${index})">清除</button>` : ''}
+                        </div>
+                        ${disease.name ? `
+                        <div class="slider-container">
+                            <div class="slider-label">
+                                <span>发作程度</span>
+                                <span id="baseSeverity${index}">${disease.severity}</span>
+                            </div>
+                            <input type="range" min="0" max="10" value="${disease.severity}" 
+                                oninput="updateBaseSeverity(${index}, this.value)">
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            // 渲染3个独立的附加病症位置
+            addContainer.innerHTML = gameState.additionalDiseases.map((disease, index) => {
+                return `
+                    <div class="disease-item">
+                        <div class="disease-header">
+                            <input type="text" 
+                                   class="disease-name-input"
+                                   value="${disease.name}" 
+                                   placeholder="位置 ${index + 1}/3 - 输入病症名称" 
+                                   onchange="updateAdditionalDiseaseName(${index}, this.value)">
+                            ${disease.name ? `<button class="danger" style="padding: 6px 10px; font-size: 10px;" onclick="clearAdditionalDisease(${index})">清除</button>` : ''}
+                        </div>
+                        ${disease.name ? `
+                        <div class="slider-container">
+                            <div class="slider-label">
+                                <span>发作程度</span>
+                                <span id="addSeverity${index}">${disease.severity}</span>
+                            </div>
+                            <input type="range" min="0" max="10" value="${disease.severity}" 
+                                oninput="updateAdditionalSeverity(${index}, this.value)">
+                        </div>
+                        <div class="slider-container">
+                            <div class="slider-label">
+                                <span>发作时长(小时)</span>
+                                <span id="addDuration${index}">${disease.duration}</span>
+                            </div>
+                            <input type="range" min="0" max="24" value="${disease.duration}" 
+                                oninput="updateAdditionalDuration(${index}, this.value)">
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 更新病症名称
+        function updateBaseDiseaseName(index, name) {
+            const trimmedName = name.trim();
+            if (trimmedName) {
+                const wasEmpty = !gameState.baseDiseases[index].name;
+                gameState.baseDiseases[index].name = trimmedName;
+                gameState.baseDiseases[index].enabled = true;
+                if (!gameState.baseDiseases[index].severity) {
+                    gameState.baseDiseases[index].severity = 5;
+                }
+                renderDiseases();
+                if (wasEmpty) {
+                    addMessage("system", `已添加基础病症（位置${index+1}）：${trimmedName}。徐瑾会出现相应的症状。`);
+                }
+            } else {
+                clearBaseDisease(index);
+            }
+        }
+
+        function updateAdditionalDiseaseName(index, name) {
+            const trimmedName = name.trim();
+            if (trimmedName) {
+                const wasEmpty = !gameState.additionalDiseases[index].name;
+                gameState.additionalDiseases[index].name = trimmedName;
+                gameState.additionalDiseases[index].enabled = true;
+                if (!gameState.additionalDiseases[index].severity) {
+                    gameState.additionalDiseases[index].severity = 5;
+                }
+                if (!gameState.additionalDiseases[index].duration) {
+                    gameState.additionalDiseases[index].duration = 2;
+                }
+                renderDiseases();
+                if (wasEmpty) {
+                    addMessage("system", `已添加附加病症（位置${index+1}）：${trimmedName}。徐瑾会出现相应的症状。`);
+                }
+            } else {
+                clearAdditionalDisease(index);
+            }
+        }
+
+        // 更新病症程度
+        function updateBaseSeverity(index, value) {
+            gameState.baseDiseases[index].severity = parseInt(value);
+            document.getElementById(`baseSeverity${index}`).textContent = value;
+            
+            if (value > 0) {
+                addMessage("system", `${gameState.baseDiseases[index].name}的发作程度已调整为${value}级。徐瑾的症状会相应改变。`);
+            } else {
+                addMessage("system", `${gameState.baseDiseases[index].name}已暂时缓解，不再发作。`);
+            }
+        }
+
+        function updateAdditionalSeverity(index, value) {
+            gameState.additionalDiseases[index].severity = parseInt(value);
+            document.getElementById(`addSeverity${index}`).textContent = value;
+            addMessage("system", `${gameState.additionalDiseases[index].name}的发作程度已调整为${value}级。`);
+        }
+
+        function updateAdditionalDuration(index, value) {
+            gameState.additionalDiseases[index].duration = parseInt(value);
+            document.getElementById(`addDuration${index}`).textContent = value;
+            addMessage("system", `${gameState.additionalDiseases[index].name}的发作时长已调整为${value}小时。`);
+        }
+
+        // 清除病症
+        function clearBaseDisease(index) {
+            const diseaseName = gameState.baseDiseases[index].name;
+            gameState.baseDiseases[index] = { name: "", severity: 0, enabled: false };
+            renderDiseases();
+            addMessage("system", `已清除基础病症（位置${index+1}）：${diseaseName}。徐瑾的症状会相应消失。`);
+        }
+
+        function clearAdditionalDisease(index) {
+            const diseaseName = gameState.additionalDiseases[index].name;
+            gameState.additionalDiseases[index] = { name: "", severity: 0, duration: 0, enabled: false };
+            renderDiseases();
+            addMessage("system", `已清除附加病症（位置${index+1}）：${diseaseName}。`);
+        }
+
+        // 消息处理
+        function addMessage(type, content) {
+    const message = { type, content, timestamp: new Date() };
+    gameState.messages.push(message);
+    
+    const chatArea = document.getElementById('chatArea');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${type === 'user' ? 'user' : type === 'system' ? 'system' : 'ai'}`;
+    messageDiv.innerHTML = `
+        <div class="message-label">${type === 'user' ? '芩虞' : type === 'system' ? '系统' : '徐瑾'}</div>
+        <div>${content.replace(/\n/g, '<br>')}</div>
+    `;
+    chatArea.appendChild(messageDiv);
+    chatArea.scrollTop = chatArea.scrollHeight;
+    
+    // 返回消息元素，以便后续可以删除
+    return messageDiv;
+}
+async function sendMessage() {
+    const input = document.getElementById('userInput');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    if (!gameState.apiConfig.configured || !gameState.apiConfig.key) {
+        alert('✗ 请先配置并保存API设置');
+        return;
+    }
+    
+    addMessage('user', message);
+    input.value = '';
+    
+    // 添加"生成中"提示
+    const loadingMessage = addMessage('system', '⏳ 徐瑾正在回应中...');
+    
+    // 构建AI提示
+    const activeDiseases = [
+        ...gameState.baseDiseases.filter(d => d.enabled && d.name && d.severity > 0),
+        ...gameState.additionalDiseases.filter(d => d.enabled && d.name && d.severity > 0)
+    ];
+    
+    const systemPrompt = `你正在扮演徐瑾，一个病弱人偶。
+基础信息：${gameState.dollInfo.basicInfo}
+性格：${gameState.dollInfo.personality}
+当前病症：${activeDiseases.map(d => `${d.name}(程度${d.severity})`).join('、') || '无'}
+
+你需要根据当前的病症状态表现出相应的症状和反应。病症程度越高，症状越明显。
+你不知道自己是人偶，对主人芩虞全身心的爱慕。
+请用第一人称回应主人的话，展现你的性格和当前状态。回复要简短自然。`;
+
+    try {
+        // 检测是否为 Anthropic API
+        const isAnthropic = gameState.apiConfig.host.includes('anthropic.com');
+        
+        let requestBody, headers, apiUrl;
+        
+        if (isAnthropic) {
+            // Anthropic Claude API 格式
+            apiUrl = `${gameState.apiConfig.host}/v1/messages`;
+            headers = {
+                'Content-Type': 'application/json',
+                'x-api-key': gameState.apiConfig.key,
+                'anthropic-version': '2023-06-01'
+            };
+            requestBody = {
+                model: gameState.apiConfig.model,
+                max_tokens: 1000,
+                messages: [
+                    { role: 'user', content: systemPrompt + '\n\n主人说：' + message }
+                ]
+            };
+        } else {
+            // OpenAI 兼容 API 格式（如 OpenAI、国内中转、本地模型等）
+            apiUrl = `${gameState.apiConfig.host}/v1/chat/completions`;
+            headers = {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${gameState.apiConfig.key}`
+            };
+            requestBody = {
+                model: gameState.apiConfig.model,
+                max_tokens: 4000,
+                temperature: 0.6,
+                messages: [
+                    { role: 'system', content: systemPrompt },
+                    { role: 'user', content: message }
+                ]
+            };
+        }
+
+        console.log('发送请求到:', apiUrl);
+        console.log('请求体:', requestBody);
+
+        const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify(requestBody)
+        });
+
+        // 移除"生成中"提示
+        removeMessage(loadingMessage);
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error('API错误响应:', errorText);
+            throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
+
+                const data = await response.json();
+        console.log('完整API响应:', JSON.stringify(data, null, 2));
+        
+        // 根据不同 API 格式解析响应
+        let aiResponse;
+        if (isAnthropic) {
+            // Anthropic Claude 格式
+            aiResponse = data.content?.[0]?.text;
+            console.log('尝试解析Anthropic格式:', aiResponse);
+        } else {
+            // OpenAI 格式
+            aiResponse = data.choices?.[0]?.message?.content;
+            console.log('尝试解析OpenAI格式:', aiResponse);
+            
+            // 如果OpenAI格式失败，尝试其他常见格式
+            if (!aiResponse) {
+                // 某些API可能直接返回text字段
+                aiResponse = data.text || data.response || data.output;
+                console.log('尝试解析其他格式:', aiResponse);
+                
+                // 有些API返回data数组
+                if (!aiResponse && data.data && data.data.length > 0) {
+                    aiResponse = data.data[0].text || data.data[0].content;
+                    console.log('尝试解析data数组格式:', aiResponse);
+                }
+                
+                // 有些API的choices结构不同
+                if (!aiResponse && data.choices && data.choices.length > 0) {
+                    aiResponse = data.choices[0].text || data.choices[0].content;
+                    console.log('尝试解析备用choices格式:', aiResponse);
+                }
+            }
+        }
+        
+        if (!aiResponse) {
+            console.error('无法解析AI响应，完整数据:', data);
+            // 显示完整响应结构以便调试
+            addMessage('system', '✗ 无法解析AI响应\n\n返回的数据结构：\n' + JSON.stringify(data, null, 2).substring(0, 500));
+            throw new Error('API返回了空响应或格式不正确。请按F12查看控制台了解详细信息。');
+        }
+        
+        addMessage('ai', aiResponse);
+        addMessage('system', '✓ 生成完成');
+        
+    } catch (error) {
+        // 移除"生成中"提示（如果还存在）
+        removeMessage(loadingMessage);
+        
+        console.error('API调用失败:', error);
+        addMessage('system', '✗ AI响应失败：' + error.message + '\n\n请检查：\n1. API地址是否正确\n2. API密钥是否有效\n3. 模型名称是否正确\n4. 网络连接是否正常');
+    }
+}
+// 移除消息
+function removeMessage(messageElement) {
+    if (messageElement && messageElement.parentNode) {
+        messageElement.parentNode.removeChild(messageElement);
+        // 同时从游戏状态中移除最后一条消息
+        if (gameState.messages.length > 0 && gameState.messages[gameState.messages.length - 1].content.includes('生成中')) {
+            gameState.messages.pop();
+        }
+    }
+}
+        function quickAction(action) {
+            document.getElementById('userInput').value = action;
+        }
+
+        function handleKeyPress(event) {
+            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // 撤销功能
+        function undoLastMessage() {
+            if (gameState.messages.length === 0) {
+                alert('没有可以撤销的消息');
+                return;
+            }
+            
+            gameState.messages.pop();
+            const chatArea = document.getElementById('chatArea');
+            if (chatArea.lastChild) {
+                chatArea.removeChild(chatArea.lastChild);
+            }
+        }
+
+        // 清空对话
+        function clearChat() {
+            if (confirm('确定要清空所有对话记录吗？')) {
+                gameState.messages = [];
+                document.getElementById('chatArea').innerHTML = '';
+                addMessage("system", "对话记录已清空");
+            }
+        }
+
+        // 历史记录
+        function openHistoryModal() {
+            document.getElementById('historyModal').style.display = 'block';
+            renderHistoryList();
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').style.display = 'none';
+        }
+
+        function renderHistoryList() {
+            const saved = localStorage.getItem('dollGameHistory');
+            const historyList = document.getElementById('historyList');
+            
+            if (!saved) {
+                historyList.innerHTML = '<div style="text-align: center; color: #95a5a6; padding: 20px;">暂无保存的记录</div>';
+                return;
+            }
+            
+            const history = JSON.parse(saved);
+            historyList.innerHTML = history.map((item, index) => `
+                <div class="history-item">
+                    <div class="history-item-header">
+                        <span style="font-size: 12px; color: #2c3e50;">${item.name}</span>
+                        <div class="btn-group">
+                            <button class="primary" style="padding: 4px 10px; font-size: 10px;" onclick="loadHistory(${index})">加载</button>
+                            <button class="danger" style="padding: 4px 10px; font-size: 10px;" onclick="deleteHistory(${index})">删除</button>
+                        </div>
+                    </div>
+                    <div class="history-time">${item.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function saveHistory() {
+            const name = prompt('请输入记录名称：', '对话记录 ' + new Date().toLocaleString());
+            if (!name) return;
+            
+            const saved = localStorage.getItem('dollGameHistory');
+            const history = saved ? JSON.parse(saved) : [];
+            
+            history.unshift({
+                name: name,
+                time: new Date().toLocaleString(),
+                data: JSON.stringify(gameState)
+            });
+            
+            if (history.length > 20) {
+                history.pop();
+            }
+            
+            localStorage.setItem('dollGameHistory', JSON.stringify(history));
+            addMessage('system', '✓ 对话记录已保存：' + name);
+        }
+
+        function loadHistory(index) {
+            const saved = localStorage.getItem('dollGameHistory');
+            if (!saved) return;
+            
+            const history = JSON.parse(saved);
+            const item = history[index];
+            
+            if (confirm(`确定要加载"${item.name}"吗？当前对话将被替换。`)) {
+                gameState = JSON.parse(item.data);
+                document.getElementById('chatArea').innerHTML = '';
+                gameState.messages.forEach(msg => {
+                    const chatArea = document.getElementById('chatArea');
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `message ${msg.type === 'user' ? 'user' : msg.type === 'system' ? 'system' : 'ai'}`;
+                    messageDiv.innerHTML = `
+                        <div class="message-label">${msg.type === 'user' ? '芩虞' : msg.type === 'system' ? '系统' : '徐瑾'}</div>
+                        <div>${msg.content.replace(/\n/g, '<br>')}</div>
+                    `;
+                    chatArea.appendChild(messageDiv);
+                });
+                renderDiseases();
+                document.getElementById('apiHost').value = gameState.apiConfig.host;
+                document.getElementById('apiKey').value = gameState.apiConfig.key;
+                document.getElementById('apiModel').value = gameState.apiConfig.model;
+                updateAPIStatus(gameState.apiConfig.configured);
+                closeHistoryModal();
+                addMessage('system', '✓ 记录已加载：' + item.name);
+            }
+        }
+
+        function deleteHistory(index) {
+            const saved = localStorage.getItem('dollGameHistory');
+            if (!saved) return;
+            
+            const history = JSON.parse(saved);
+            
+            if (confirm(`确定要删除"${history[index].name}"吗？`)) {
+                history.splice(index, 1);
+                localStorage.setItem('dollGameHistory', JSON.stringify(history));
+                renderHistoryList();
+            }
+        }
+
+        // 人偶面板编辑
+        function openDollEditModal() {
+            document.getElementById('editBasicInfo').value = gameState.dollInfo.basicInfo;
+            document.getElementById('editPersonality').value = gameState.dollInfo.personality;
+            document.getElementById('dollModal').style.display = 'block';
+        }
+
+        function closeDollPanel() {
+            document.getElementById('dollModal').style.display = 'none';
+        }
+
+        function saveDollInfo() {
+            gameState.dollInfo.basicInfo = document.getElementById('editBasicInfo').value;
+            gameState.dollInfo.personality = document.getElementById('editPersonality').value;
+            
+            document.getElementById('dollBasicInfo').innerHTML = gameState.dollInfo.basicInfo.replace(/\n/g, '<br>');
+            document.getElementById('dollPersonality').textContent = gameState.dollInfo.personality;
+            
+            closeDollPanel();
+            addMessage('system', '✓ 人偶信息已更新');
+        }
+
+        // 背景上传
+        function uploadBackground(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.body.style.backgroundImage = `url(${e.target.result})`;
+                document.body.classList.add('custom-bg');
+                addMessage('system', '✓ 背景图已上传');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 全局快捷键
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+                e.preventDefault();
+                undoLastMessage();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                saveAllSettings();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 'h') {
+                e.preventDefault();
+                openHistoryModal();
+            }
+        });
+
+        // 模态框点击外部关闭
+        window.onclick = function(event) {
+            const historyModal = document.getElementById('historyModal');
+            const dollModal = document.getElementById('dollModal');
+            if (event.target === historyModal) {
+                closeHistoryModal();
+            }
+            if (event.target === dollModal) {
+                closeDollPanel();
+            }
+        }
+
+        // 页面加载时初始化
+        window.onload = init;
+    </script>
+</body>
+</html>
+
